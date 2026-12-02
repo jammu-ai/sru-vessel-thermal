@@ -11,6 +11,7 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **Pin filter in the 3D locator** (piping v0.12.1) — Alarm / Alarm + Warning switch shows only alarm pins (and their temperature tags) or both; the header keeps the full counts.
 - **Mockup data generator** (piping v0.12.0) — 🎲 pop-up (sidebar Thermal section and Dashboard header) that creates random cold or hot spots (per the use case), optionally spread over all zones, with normal temperature, day-to-day variation, spot count, depth range, size and a drift-start window; it can also set the Warning / Alarm limits and fit the colour scale. Each spot develops gradually from its start date to today (strongest at its centre, weaker on neighbouring points); the 3D map, pins and every point's 6-month history are computed from the same spots, so a cold spot shows as a gradual decline in its history. Spots are saved with the configuration.
 
 ### Fixed
