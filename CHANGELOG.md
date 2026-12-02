@@ -10,6 +10,9 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
+### Added
+- **Zone length in the zone details** (piping v0.8.3) — LENGTH column on the 3D isometric sheet: total run length covered by each zone (sum of its runs), with a grand total.
+
 ### Fixed
 - **Neater 3D run numbers** (piping v0.8.2) — run tags are now a screen-space overlay: constant small size at any zoom, short leader to the middle of the run, and placed in the first free spot clear of other tags, the toolbar and the sheet (instead of 3D sprites that grew with zoom and overlapped). The help line is hidden while the sheet is shown (it ran under the title block). Wheel zoom now zooms toward the cursor.
 
