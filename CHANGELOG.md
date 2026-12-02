@@ -8,6 +8,15 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ---
 
+## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
+
+### Added
+- **`piping-configurator.html` v0.1.0 (prototype, separate file — main app untouched)** — piping asset type with:
+  - Isometric drawing creator: draw runs by mouse (snaps to the iso axes and a snap step) or with a direction pad + length; branching from any node creates a tee; elbows/tees detected automatically; North-up-right plant iso with north arrow, run dimensions, elevations and title block.
+  - Measurement zones on straight runs (start, length, clock arc, pitch along/around), simulated thermal generation (same generator as the vessel app), 3D pipe view with grid patches and hover tooltips, per-zone heatmaps, route and grid data tables, JSON export/import.
+  - Vessel / Piping asset switch in the top bar (Vessel opens the existing vessel app).
+  - Clock convention: looking downstream, 12 o'clock = top on horizontal runs, North on vertical runs.
+
 ## [v3.17.1] — 2026-10-03
 
 ### Fixed
