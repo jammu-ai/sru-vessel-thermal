@@ -10,6 +10,9 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
+### Fixed
+- **3D thermal map follows the pipe surface** (piping v0.5.1) — each grid cell was one flat panel, so on large pipes with few cells around (e.g. 8 cells on 30") the panels cut chords through the pipe and only their edges showed. Cells are now split into ≤5° facets with arc-shaped borders; hover still reports the right cell.
+
 ### Added
 - **Zones across multiple runs** (piping v0.5.0) — pick any number of runs per zone with the run chips in the zone editor. One run keeps start / length; several runs are each covered fully. Each run is its own grid section (sizes may differ) sharing the clock arc and pitches; drawing, 3D, heatmaps (one per section), grid table (section rows under the zone) and thermal generation all follow. Older files with single-run zones load unchanged.
 - **Full 360° zones** — Arc / Full 360° switch in the zone editor; the clock dial now draws the full ring, and in 360° mode a click on the dial moves the grid seam (previously the dial topped out at 330°).
