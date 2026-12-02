@@ -11,6 +11,10 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **Components on the piping isometric** (piping v0.2.0) — valves (gate, globe, ball, check, butterfly, control), reducers (concentric / eccentric), flange pairs, shell & tube heat exchangers, pumps and instruments (TI, TT, PI, PT, FI).
+  - Place by clicking on a run in the Isometric tab (✛ Place on drawing) or drop at the middle of the selected run; edit tag, run, position and size in the sidebar.
+  - Standard iso symbols with tags on the drawing; 3D models in the 3D view; Components table in Grid Data; saved in JSON export/import.
+  - Reducers change the line size from their position onward (rest of the run and all downstream runs): pipe diameter in 3D, Size column in the route table and zone grids all follow; a zone spanning a reducer shows a warning.
 - **Pipe sizes up to NPS 100"** (piping v0.1.1) — size list extended with 22" and 26"–100" (OD = NPS × 25.4 mm); custom OD limit raised to 3 m.
 - **`piping-configurator.html` v0.1.0 (prototype, separate file — main app untouched)** — piping asset type with:
   - Isometric drawing creator: draw runs by mouse (snaps to the iso axes and a snap step) or with a direction pad + length; branching from any node creates a tee; elbows/tees detected automatically; North-up-right plant iso with north arrow, run dimensions, elevations and title block.
