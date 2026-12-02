@@ -11,6 +11,10 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **Per-run pipe sizes** (piping v0.4.0) — each run has a Size (inherit ↳ or any NPS ½"–100"); downstream runs inherit it. Line weight on the drawing follows the size, run labels show it (e.g. `S5 · 2000 mm · 6"→4"`), 3D pipe diameters, zone grids and the route table follow.
+- **Custom title block** — editable heading, logo on/off, any number of fields (add / remove / reorder) plus optional automatic rows (line, sizes, total length, runs, zones, components). Drawn as SVG; Fit keeps the route clear of it.
+- **Save** — 💾 Save in the top bar with auto-save toggle and status, same behaviour as the vessel app (first save asks where; Export/Import link the file; download fallback in other browsers). Configuration now includes run sizes and the title block.
+- **⬇ PNG / ⬇ SVG** on the Isometric tab save the drawing sheet as shown, including title block and north arrow.
 - **3D isometric view** (piping v0.3.0) — 3D View now has a Perspective / Isometric switch. Isometric uses an orthographic camera at the true isometric angle, oriented like the 2D drawing (North up-right, East down-right, Up vertical); rotation is locked there (drag pans, wheel zooms), hover tooltips still work.
 - **Components on the piping isometric** (piping v0.2.0) — valves (gate, globe, ball, check, butterfly, control), reducers (concentric / eccentric), flange pairs, shell & tube heat exchangers, pumps and instruments (TI, TT, PI, PT, FI).
   - Place by clicking on a run in the Isometric tab (✛ Place on drawing) or drop at the middle of the selected run; edit tag, run, position and size in the sidebar.
