@@ -11,6 +11,7 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **Drawing sheet on the 3D isometric view** (piping v0.6.0) — in Isometric mode the 3D view shows a Zone details table (colour, runs, arc, grid size, number of grid points, area covered, totals) above the title block; the view is fitted into the space left beside / above the sheet. ▭ Sheet hides / shows it; ⬇ PNG saves the view with the sheet.
 - **Thermal map continues over the elbows** (piping v0.5.3) — in 3D, the part of a run that lies inside an elbow (tangent point to corner) is drawn on the bend: each run's zone covers its half of the bend, cells are subdivided along the curve and the clock frame turns with the pipe. Cell counts and data are unchanged (run lengths stay centre-to-centre); hover works on bend cells.
 
 ### Fixed
