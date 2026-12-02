@@ -11,6 +11,12 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **Zones across multiple runs** (piping v0.5.0) — pick any number of runs per zone with the run chips in the zone editor. One run keeps start / length; several runs are each covered fully. Each run is its own grid section (sizes may differ) sharing the clock arc and pitches; drawing, 3D, heatmaps (one per section), grid table (section rows under the zone) and thermal generation all follow. Older files with single-run zones load unchanged.
+- **Full 360° zones** — Arc / Full 360° switch in the zone editor; the clock dial now draws the full ring, and in 360° mode a click on the dial moves the grid seam (previously the dial topped out at 330°).
+
+### Fixed
+- Thermal data is stamped with the grid layout it was generated for; changing a zone's arc, start, length, pitch or size now clears its stale values even when the cell counts happen to match.
+
 - **Automatic reducers / reducing fittings** (piping v0.4.1) — where two runs of different size meet in a straight line, a concentric reducer is drawn automatically at the joint with the wide end toward the larger run (iso symbol with sizes, 3D cone). Size changes at an elbow or tee are annotated as reducing elbow / tee. All are listed under Grid Data → Automatic fittings. The manual Reducer component stays for size changes part-way along a run.
 
 ### Fixed
