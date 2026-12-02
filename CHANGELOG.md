@@ -11,6 +11,7 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **3D locator on the dashboard** (piping v0.10.0) — pipe model with a pin on every flagged point (alarm pins red and pulsing, warning pins amber). Highlight mode greys the piping so the pins stand out; Thermal mode shows the live colour map. Clicking a row in the top-10 table flies the camera to that point and labels it (temperature, zone, run, position, clock); ⤢ Reset view returns to the whole line. Follows the simulated live feed.
 - **Monitoring dashboard (mockup)** (piping v0.9.0) — new Dashboard tab: overall status banner (Normal / Warning / Alarm with icon + label), KPI tiles (max / min with location, average, flagged points, coverage), per-zone min–avg–max bars on the colour scale with Warning / Alarm limit markers, status and sparkline, a trend chart of each zone's worst reading with dashed limit lines and hover readout, top 10 hottest / coldest points with zone, run, position and clock, and an event log of zone status changes. Warning / Alarm limits are editable (defaults from the colour scale, saved with the configuration). ▶ Live (simulated) makes readings drift every 2 s around the generated scan.
 - **Zone length in the zone details** (piping v0.8.3) — LENGTH column on the 3D isometric sheet: total run length covered by each zone (sum of its runs), with a grand total.
 
