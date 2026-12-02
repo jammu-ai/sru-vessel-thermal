@@ -10,6 +10,9 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
+### Fixed
+- **Neater 3D run numbers** (piping v0.8.2) — run tags are now a screen-space overlay: constant small size at any zoom, short leader to the middle of the run, and placed in the first free spot clear of other tags, the toolbar and the sheet (instead of 3D sprites that grew with zoom and overlapped). The help line is hidden while the sheet is shown (it ran under the title block). Wheel zoom now zooms toward the cursor.
+
 ### Added
 - **Run numbers in the 3D view** (piping v0.8.1) — S# Runs toggle labels every run (S1, S2 …) beside its middle, matching the RUNS column of the zone details and the route table; labels stay on top of the pipes and are included in the ⬇ PNG export.
 - **Fixed thermal colour scale** (piping v0.8.0) — Thermal → Colour scale: Auto (follows the current min / max, as before) or Fixed (your own min / max in the display unit). The fixed scale applies to every view — drawing, 3D, heatmaps, legend, hover colours and PNG exports — so drawings stay comparable between scans; values outside the scale show the end colours and a note shows the data range. Switching to Fixed starts from the current data range rounded outward. Hot / cold cell flagging uses the scale in use. Saved with the configuration.
