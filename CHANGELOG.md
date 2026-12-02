@@ -10,6 +10,9 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
+### Added
+- **Thermal map continues over the elbows** (piping v0.5.3) — in 3D, the part of a run that lies inside an elbow (tangent point to corner) is drawn on the bend: each run's zone covers its half of the bend, cells are subdivided along the curve and the clock frame turns with the pipe. Cell counts and data are unchanged (run lengths stay centre-to-centre); hover works on bend cells.
+
 ### Fixed
 - **3D elbows and reducer joints** (piping v0.5.2) — bends are now real 90° long-radius elbows (bend radius 1.5 × OD, reduced to fit short runs) tangent to both runs, instead of a ball at the corner; tees no longer get a ball where a straight-through run exists. Straight pipe is cut back at elbows and reducers so the pipe ends meet the elbow / reducer cone exactly (automatic and manual reducers), and the 3D zone grid is drawn only over the straight pipe.
 
