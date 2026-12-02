@@ -11,6 +11,12 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **Automatic reducers / reducing fittings** (piping v0.4.1) — where two runs of different size meet in a straight line, a concentric reducer is drawn automatically at the joint with the wide end toward the larger run (iso symbol with sizes, 3D cone). Size changes at an elbow or tee are annotated as reducing elbow / tee. All are listed under Grid Data → Automatic fittings. The manual Reducer component stays for size changes part-way along a run.
+
+### Fixed
+- 3D view zoom: a large wheel/trackpad step could collapse the view to nothing (blank canvas); zoom is now exponential and capped per step.
+- Save: if the browser hands back a file but refuses to write it, a copy is downloaded instead of only showing "Save failed"; a manual 💾 Save on a broken link asks for a new location.
+
 - **Per-run pipe sizes** (piping v0.4.0) — each run has a Size (inherit ↳ or any NPS ½"–100"); downstream runs inherit it. Line weight on the drawing follows the size, run labels show it (e.g. `S5 · 2000 mm · 6"→4"`), 3D pipe diameters, zone grids and the route table follow.
 - **Custom title block** — editable heading, logo on/off, any number of fields (add / remove / reorder) plus optional automatic rows (line, sizes, total length, runs, zones, components). Drawn as SVG; Fit keeps the route clear of it.
 - **Save** — 💾 Save in the top bar with auto-save toggle and status, same behaviour as the vessel app (first save asks where; Export/Import link the file; download fallback in other browsers). Configuration now includes run sizes and the title block.
