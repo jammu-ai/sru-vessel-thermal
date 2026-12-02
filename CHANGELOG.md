@@ -11,6 +11,7 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **Pipe sizes up to NPS 100"** (piping v0.1.1) — size list extended with 22" and 26"–100" (OD = NPS × 25.4 mm); custom OD limit raised to 3 m.
 - **`piping-configurator.html` v0.1.0 (prototype, separate file — main app untouched)** — piping asset type with:
   - Isometric drawing creator: draw runs by mouse (snaps to the iso axes and a snap step) or with a direction pad + length; branching from any node creates a tee; elbows/tees detected automatically; North-up-right plant iso with north arrow, run dimensions, elevations and title block.
   - Measurement zones on straight runs (start, length, clock arc, pitch along/around), simulated thermal generation (same generator as the vessel app), 3D pipe view with grid patches and hover tooltips, per-zone heatmaps, route and grid data tables, JSON export/import.
