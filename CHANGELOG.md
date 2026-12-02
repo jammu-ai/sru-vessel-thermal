@@ -11,6 +11,7 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Added
+- **3D isometric view** (piping v0.3.0) — 3D View now has a Perspective / Isometric switch. Isometric uses an orthographic camera at the true isometric angle, oriented like the 2D drawing (North up-right, East down-right, Up vertical); rotation is locked there (drag pans, wheel zooms), hover tooltips still work.
 - **Components on the piping isometric** (piping v0.2.0) — valves (gate, globe, ball, check, butterfly, control), reducers (concentric / eccentric), flange pairs, shell & tube heat exchangers, pumps and instruments (TI, TT, PI, PT, FI).
   - Place by clicking on a run in the Isometric tab (✛ Place on drawing) or drop at the middle of the selected run; edit tag, run, position and size in the sidebar.
   - Standard iso symbols with tags on the drawing; 3D models in the 3D view; Components table in Grid Data; saved in JSON export/import.
