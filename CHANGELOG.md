@@ -11,6 +11,8 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
 ### Fixed
+- **3D elbows and reducer joints** (piping v0.5.2) — bends are now real 90° long-radius elbows (bend radius 1.5 × OD, reduced to fit short runs) tangent to both runs, instead of a ball at the corner; tees no longer get a ball where a straight-through run exists. Straight pipe is cut back at elbows and reducers so the pipe ends meet the elbow / reducer cone exactly (automatic and manual reducers), and the 3D zone grid is drawn only over the straight pipe.
+
 - **3D thermal map follows the pipe surface** (piping v0.5.1) — each grid cell was one flat panel, so on large pipes with few cells around (e.g. 8 cells on 30") the panels cut chords through the pipe and only their edges showed. Cells are now split into ≤5° facets with arc-shaped borders; hover still reports the right cell.
 
 ### Added
