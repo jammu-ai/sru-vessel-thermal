@@ -1,8 +1,16 @@
-# Vessel Thermal Mapping Dashboard
+# Surface Temperature Mapping Configurator
+
+**Open it online:** [xyma-tools.pages.dev/sru/](https://xyma-tools.pages.dev/sru/) (XYMA Tools hub, [xyma-tools.pages.dev](https://xyma-tools.pages.dev)). It always loads the latest `piping-configurator.html` from this repository's `master` branch.
+
+The configurator draws piping isometrics (runs, sizes, reducers, valves and other components), places measurement zones and grids on runs, bends and dish ends, and generates thermal maps, 3D views, drawing sheets and a monitoring dashboard. Vessels are modelled as a run with a dish end at each end, and files exported from the earlier vessel app import directly. Configurations can be shared through the team 📚 Library.
+
+---
+
+## Legacy: Vessel Thermal Mapping Dashboard (v3.x)
 
 An interactive, web-based engineering dashboard for 3D thermal profiling, grid layout planning, and heat distribution analysis on cylindrical pressure vessels and reactor shells.
 
-**Open it online:** [xyma-tools.pages.dev/sru/](https://xyma-tools.pages.dev/sru/) (listed on the XYMA Tools hub, [xyma-tools.pages.dev](https://xyma-tools.pages.dev)). It always loads the latest version from this repository's `master` branch.
+The vessel app below is no longer on the hub. It stays in this repository for existing links, and its exports keep importing into the configurator.
 
 This application is implemented as a single, self-contained HTML file: [vessel-multi-zone V3.html](file:///C:/progs/SRU%20prog/vessel-multi-zone%20V3.html). It integrates 3D graphics (Three.js), reactive controls (React), and dynamic 2D canvas visualization to provide real-time design feedback.
 

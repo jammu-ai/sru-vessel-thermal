@@ -8,6 +8,13 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ---
 
+## [v4.0.1] — 2026-12-26 — Surface Temperature Mapping Configurator
+
+### Changed
+- **Renamed to Surface Temperature Mapping Configurator.** The piping app is now the product: its title, sidebar header, Help and version badge use the new name. The file name stays `piping-configurator.html`, so links and saved files keep working.
+- **Removed the Vessel / Piping switch.** Vessels are modelled in the configurator with dish ends, and vessel-app files import directly.
+- **New launcher `Surface temperature mapping configurator.html`.** It loads the latest `piping-configurator.html` from master, keeps its own browser cache, and reads `PIPING_VERSION`. The hub's `/sru/` page uses it, so the hub no longer loads the vessel app.
+
 ## [v4.0.0] — 2026-12-26 — piping app (`piping-configurator.html`)
 
 The piping app joins the vessel app's version line: it is the major update after vessel v3.18.0 (a new asset type: piping, with dish ends, so vessels can be modelled too). The entries below were developed on the branch under prototype numbers (piping v0.1 – v0.15.1); from now on the piping app uses `vX.Y.Z` like the vessel app.
