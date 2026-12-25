@@ -49,6 +49,7 @@ feat: add thermal export button (v3.5.0)
 | `README.md` | Public-facing overview |
 | `TECHNICAL_SPEC.md` | Math, coordinate systems, architecture docs |
 | `changes.md` | Proposal spec and original feature tracker |
+| `worker/` | Cloudflare Worker `surftempmapp-configs` (📚 Library backend) — `wrangler.toml` lists the deploy and secret commands; secrets are never committed |
 
 ---
 
