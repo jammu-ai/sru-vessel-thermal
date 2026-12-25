@@ -76,9 +76,9 @@ feat: add thermal export button (v3.5.0)
 - After every change: `git add`, `git commit` (with version reference), `git push`
 - **The product is the Surface Temperature Mapping Configurator** (`piping-configurator.html`, v4.x). It covers piping, and vessels through dish ends; vessel-app files import into it. The vessel app (`vessel-multi-zone V3.html`, v3.x) is legacy: kept for old links, not on the hub, and changed only for fixes.
 - The hub launcher fetches the raw file from: `https://raw.githubusercontent.com/jammu-ai/sru-vessel-thermal/master/piping-configurator.html`
-- **Published at `https://xyma-tools.pages.dev/Su-Te-Ma/`** (the old `/sru/` address redirects there): the XYMA Tools hub (repo `jammu-ai/xyma-tools`) has a "Surface Temperature Mapping" card. Its `Su-Te-Ma/index.html` is a copy of `Surface temperature mapping configurator.html` plus a "← All tools" link. The card's version badge is read from the `<title>` of the raw `piping-configurator.html` on master.
+- **Published at `https://xyma-tools.pages.dev/su-te-ma/`**: the XYMA Tools hub (repo `jammu-ai/xyma-tools`) has a "Surface Temperature Mapping" card. Its `su-te-ma/index.html` is a copy of `Surface temperature mapping configurator.html` plus a "← All tools" link. The card's version badge is read from the `<title>` of the raw `piping-configurator.html` on master.
   - A push to `master` reaches the hosted page and the badge with **no redeploy**. Keep the `<title>` format `… vX.Y.Z` so the badge keeps working.
-  - Only when the **launcher file itself** changes: re-copy it to `xyma-tools/Su-Te-Ma/index.html` (keep the "← All tools" link) and redeploy the hub (see that repo's README).
+  - Only when the **launcher file itself** changes: re-copy it to `xyma-tools/su-te-ma/index.html` (keep the "← All tools" link) and redeploy the hub (see that repo's README).
 
 ---
 

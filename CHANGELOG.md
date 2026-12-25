@@ -8,6 +8,11 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ---
 
+## [v4.0.4] — 2026-12-26 — vessel app (`vessel-multi-zone V3.html`)
+
+### Changed
+- **The notice card links to the lowercase address** https://xyma-tools.pages.dev/su-te-ma/. The hub page is now all lowercase, and the earlier `/sru/` and `/Su-Te-Ma/` addresses are gone (they were never shared).
+
 ## [v4.0.3] — 2026-12-26 — vessel app (`vessel-multi-zone V3.html`)
 
 ### Changed

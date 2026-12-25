@@ -1,6 +1,6 @@
 # Surface Temperature Mapping Configurator
 
-**Open it online:** [xyma-tools.pages.dev/Su-Te-Ma/](https://xyma-tools.pages.dev/Su-Te-Ma/) (XYMA Tools hub, [xyma-tools.pages.dev](https://xyma-tools.pages.dev)). It always loads the latest `piping-configurator.html` from this repository's `master` branch.
+**Open it online:** [xyma-tools.pages.dev/su-te-ma/](https://xyma-tools.pages.dev/su-te-ma/) (XYMA Tools hub, [xyma-tools.pages.dev](https://xyma-tools.pages.dev)). It always loads the latest `piping-configurator.html` from this repository's `master` branch.
 
 The configurator draws piping isometrics (runs, sizes, reducers, valves and other components), places measurement zones and grids on runs, bends and dish ends, and generates thermal maps, 3D views, drawing sheets and a monitoring dashboard. Vessels are modelled as a run with a dish end at each end, and files exported from the earlier vessel app import directly. Configurations can be shared through the team 📚 Library.
 
