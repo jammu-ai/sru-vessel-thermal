@@ -1,0 +1,18 @@
+# Cloudflare Worker: SurfTempMapp configuration library
+#   https://surftempmapp-configs.jameshbabu-ai.workers.dev
+#
+# Deploy (from a machine logged in to the jameshbabu Cloudflare account):
+#   npx wrangler deploy --config worker/wrangler.toml
+#
+# Secrets — set once, never commit them:
+#   npx wrangler secret put GITHUB_TOKEN  --name surftempmapp-configs   # fine-grained PAT: only jammu-ai/SurfTempMapp-configs, Contents read & write
+#   npx wrangler secret put TEAM_PASSWORD --name surftempmapp-configs   # shared with the team
+#
+# Without them every endpoint returns HTTP 500 with an explanatory JSON body.
+
+name = "surftempmapp-configs"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = true

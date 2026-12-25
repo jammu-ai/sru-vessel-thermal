@@ -77,6 +77,22 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
   - Vessel / Piping asset switch in the top bar (Vessel opens the existing vessel app).
   - Clock convention: looking downstream, 12 o'clock = top on horizontal runs, North on vertical runs.
 
+## [v3.18.0] — 2026-12-26
+
+### Added
+- **📚 Library — shared team configuration library.** A new button in the top bar opens the library window.
+  - **Storage:** configurations live in the private repo `jammu-ai/SurfTempMapp-configs` (`configs/<Client>/<Site>/<Asset>/<name>.json`, listed in `index.json`). The app reaches it through the Cloudflare Worker `surftempmapp-configs` (source in `worker/`), which holds the GitHub token. The team enters a shared team password and their name once per browser; no GitHub accounts are needed.
+  - **Browse and open:** searchable list grouped by client › site, showing type, app version, who saved and when. Configurations open through the normal import path, so every legacy file format keeps loading. Piping configurations are listed, but open only in the piping app.
+  - **Save:** "Save changes" writes back to the open configuration, even if its file name is a legacy one. A different client / site / asset / name saves a new configuration. Each save is a commit naming the person.
+  - **Conflicts:** if someone else saved the same configuration in between, the save is refused and names who and when; "Save as a copy" or "Open their version" are offered. Nothing is overwritten.
+  - **Versions:** every configuration's history is listed; an older version can be opened and saved as the latest.
+  - **Unsaved work:** opening another configuration with unsaved changes asks for a second click ("Discard changes & open").
+- The Library window is one shared code block, kept identical in the piping app.
+
+### Changed
+- Top-bar tab padding trimmed slightly so the new Library button fits at 1440 px.
+- The export file format is unchanged (same keys and content as v3.17.1).
+
 ## [v3.17.1] — 2026-10-03
 
 ### Fixed

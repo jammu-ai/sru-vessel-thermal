@@ -49,6 +49,7 @@ feat: add thermal export button (v3.5.0)
 | `README.md` | Public-facing overview |
 | `TECHNICAL_SPEC.md` | Math, coordinate systems, architecture docs |
 | `changes.md` | Proposal spec and original feature tracker |
+| `worker/` | Cloudflare Worker `surftempmapp-configs` (📚 Library backend) — `wrangler.toml` lists the deploy and secret commands; secrets are never committed |
 
 ---
 
@@ -69,6 +70,9 @@ feat: add thermal export button (v3.5.0)
 - Branch: `master`
 - After every change: `git add`, `git commit` (with version reference), `git push`
 - Launcher fetches raw file from: `https://raw.githubusercontent.com/jammu-ai/sru-vessel-thermal/master/vessel-multi-zone%20V3.html`
+- **Published at `https://xyma-tools.pages.dev/sru/`**: the XYMA Tools hub (repo `jammu-ai/xyma-tools`) has an SRU card. Its `sru/index.html` is a copy of the launcher plus a "← All tools" link, and the card's version badge is read from the `<title>` of the raw master file.
+  - A push to `master` reaches the hosted page and the badge with **no redeploy**. Keep the `<title>` format `… vX.Y.Z` so the badge keeps working.
+  - Only when the **launcher file itself** changes: re-copy it to `xyma-tools/sru/index.html` (keep the "← All tools" link) and redeploy the hub (see that repo's README).
 
 ---
 
