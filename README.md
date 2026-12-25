@@ -2,6 +2,8 @@
 
 An interactive, web-based engineering dashboard for 3D thermal profiling, grid layout planning, and heat distribution analysis on cylindrical pressure vessels and reactor shells.
 
+**Open it online:** [xyma-tools.pages.dev/sru/](https://xyma-tools.pages.dev/sru/) (listed on the XYMA Tools hub, [xyma-tools.pages.dev](https://xyma-tools.pages.dev)). It always loads the latest version from this repository's `master` branch.
+
 This application is implemented as a single, self-contained HTML file: [vessel-multi-zone V3.html](file:///C:/progs/SRU%20prog/vessel-multi-zone%20V3.html). It integrates 3D graphics (Three.js), reactive controls (React), and dynamic 2D canvas visualization to provide real-time design feedback.
 
 ---
