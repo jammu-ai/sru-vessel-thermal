@@ -8,7 +8,7 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ---
 
-## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
+## [piping v0.15.1] — 2026-12-26 — piping app (`piping-configurator.html`), merged to master
 
 ### Changed
 - **Export / Import moved to the sidebar** (piping v0.15.1): they're now a row under Unit system at the top of the sidebar. The top bar keeps Save and 📚 Library, which leaves room for full tab labels (icon + name) at 1440 px.
