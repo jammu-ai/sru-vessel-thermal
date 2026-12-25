@@ -1,67 +1,94 @@
 # Surface Temperature Mapping Configurator
 
-**Open it online:** [xyma-tools.pages.dev/su-te-ma/](https://xyma-tools.pages.dev/su-te-ma/) (XYMA Tools hub, [xyma-tools.pages.dev](https://xyma-tools.pages.dev)). It always loads the latest `piping-configurator.html` from this repository's `master` branch.
+A browser-based configurator for **multi-point outer-skin temperature monitoring** on piping and vessels. Use it to draw the line or vessel, lay out measurement grids, simulate or review thermal maps, and produce proposal-ready drawings and a monitoring-dashboard mockup.
 
-The configurator draws piping isometrics (runs, sizes, reducers, valves and other components), places measurement zones and grids on runs, bends and dish ends, and generates thermal maps, 3D views, drawing sheets and a monitoring dashboard. Vessels are modelled as a run with a dish end at each end, and files exported from the earlier vessel app import directly. Configurations can be shared through the team 📚 Library.
+**Open it online:** https://xyma-tools.pages.dev/su-te-ma/ (on the XYMA Tools hub, https://xyma-tools.pages.dev). The page always loads the latest `piping-configurator.html` from this repository's `master` branch.
 
----
-
-## Legacy: Vessel Thermal Mapping Dashboard (v3.x)
-
-An interactive, web-based engineering dashboard for 3D thermal profiling, grid layout planning, and heat distribution analysis on cylindrical pressure vessels and reactor shells.
-
-The vessel app below is no longer on the hub. It stays in this repository for existing links, and its exports keep importing into the configurator.
-
-This application is implemented as a single, self-contained HTML file: [vessel-multi-zone V3.html](file:///C:/progs/SRU%20prog/vessel-multi-zone%20V3.html). It integrates 3D graphics (Three.js), reactive controls (React), and dynamic 2D canvas visualization to provide real-time design feedback.
+Current version: **v4.x** (see [CHANGELOG.md](CHANGELOG.md)). The engineering details are in [TECHNICAL_SPEC.md](TECHNICAL_SPEC.md).
 
 ---
 
-## 🌟 Key Features
+## What it does
 
-1. **3D Interactive Vessel Model**:
-   - High-fidelity 3D visualization of the vessel shell, hemispherical heads, saddle supports, and nozzle attachments.
-   - Interactive mouse and touch Orbit Controls for rotating, panning, and zooming.
-   - Visual references including center axes, circumferential divisions, and clock hour ticks on the heads.
-   - Dynamic mapping of measurement zones and thermal datasets directly onto the curved 3D surface.
+### Drawing
+- **Piping isometric** (North up-right) with run dimensions, elevations, a north arrow and a custom title block. Export it as PNG or SVG.
+- **Runs:**
+  - Draw them with the mouse (snaps to the iso axes and to a preset or custom step, and you can type an exact length and press Enter), or use the direction pad and a length box.
+  - Branching from a node creates a tee; elbows and tees are detected automatically.
+- **Pipe sizes:** NPS ½"–100" or a custom OD up to 10 m, set per run or inherited from upstream. **Automatic reducers** appear where the size changes (reducing elbows and tees are annotated).
+- **Components:** valves (gate, globe, ball, check, butterfly, control), manual reducers, flange pairs, heat exchangers, pumps and instruments, with iso symbols and 3D models.
 
-2. **Multi-Zone Grid Editor**:
-   - Modular definition of measuring zones with custom longitudinal positioning (`Start Pos` and `Grid Length`).
-   - Interactive angular range selection using a custom circular clock hour selector (e.g., from 10 o'clock to 2 o'clock).
-   - Adjustable resolution settings with independent longitudinal (`pitchL`) and transverse (`pitchT`) grid pitches.
+### Zones and grids
+- **Measurement zones** cover one or several runs, over a clock arc (e.g. 10 → 2 o'clock) or the full 360°.
+- Each zone has its own pitches along and around the pipe. Grids follow each run's size and continue over the 90° elbows.
+- **Clock convention:** looking downstream, 12 o'clock is the top on horizontal runs and North on vertical runs.
+- Grid Data tables show cell counts, covered length and the actual curved area per zone and run.
 
-3. **Thermal Simulator**:
-   - Multi-profile simulated thermal scan generation (Furnace, Cryogenic, Gradient, Uniform, and Custom).
-   - Custom configurations for background temperature, random variance, and Gaussian hotspot/coldspot injection.
-   - Real-time heat mapping with an 8-stop color gradient scale representing ranges from cold temperatures to extreme heat.
+### Dish ends and vessels
+- **Dish ends** (ellipsoidal, torispherical, hemispherical, flat) close open run ends and can carry square-tile head grids.
+- **A vessel** is one run at the shell diameter with a dish end at each end.
+- **Files from the earlier vessel app import directly** (every v3 version). The vessel becomes a run with front and rear heads, and its zones, head grids, thermal data (clock positions preserved) and spec fields come across.
 
-4. **Surface Rollout (2D Unwrapped View)**:
-   - Formatted 2D canvas showing the cylinder's surface unwrapped onto a flat grid.
-   - Longitudinal position mapped to the X-axis and clock hours mapped to the Y-axis (with 12 o'clock aligned at the center line).
-   - Supports zone outlines and real-time interpolated thermal overlays.
+### Thermal and views
+- **Use case:** hot-spot or cold-spot detection. Simulated scans use custom, furnace, cryogenic, gradient or uniform profiles.
+- **Colour scale:** auto, or fixed so drawings stay comparable between scans. Flagged cells are the top or bottom 20 % of the scale.
+- **3D view:** perspective or true-isometric camera, thermal map on the pipe and head surfaces, hover readout. The drawing sheet carries a zone-details table and the title block.
+- **Heatmaps** per zone section and per dish end.
 
-5. **Detailed Heatmaps & Measurement Summary**:
-   - Separate high-resolution 2D heatmaps showing exact cell coordinates and values for each zone.
-   - Complete tabular summary ([GridDetailsTable](file:///C:/progs/SRU%20prog/vessel-multi-zone%20V3.html#L424)) displaying cell counts, surface areas, average/minimum/maximum temperatures, and hotspot occurrences.
-
----
-
-## 🚀 How to Run
-
-Since the application is fully client-side and compiled on-the-fly, no build step or installation is required:
-
-1. Locate the dashboard file: [vessel-multi-zone V3.html](file:///C:/progs/SRU%20prog/vessel-multi-zone%20V3.html).
-2. Double-click or open the file in any modern web browser (e.g., Chrome, Edge, Safari, Firefox).
-3. The dashboard will load immediately, rendering the vessel and default zones.
-
-*Note: An active internet connection is required to load the react, three.js, and babel-standalone libraries from their CDNs.*
+### Monitoring dashboard (mockup)
+- **Overview:** status banner, KPIs, per-zone bars against the Warning / Alarm limits, trend chart, top 10 points and an event log.
+- **3D locator:** alarm and warning pins with temperature tags. Clicking a point opens its **6-month history**: a gradual drift, the limit-crossing dates, the trend and a projected alarm date.
+- **🎲 Mockup data generator:** random spots that develop gradually over months, saved with the configuration.
 
 ---
 
-## 🛠 Tech Stack
+## Working with files
 
-- **Frontend Core**: React 18 (production build via CDN)
-- **3D Rendering**: Three.js r128 (via CDN)
-- **Compiling**: Babel-Standalone (for on-the-fly ES6+ and JSX transpiling)
-- **2D Rendering**: HTML5 Canvas API
-- **Styling**: Vanilla CSS with custom property overrides for sliders and dark theme colors
-- **Fonts**: Inter and Monospace
+| Action | Where | What it does |
+|:--|:--|:--|
+| **⬆ Export / ⬇ Import** | Sidebar, under Unit system | Save to or load from a `.json` file. Import accepts configurator files from every version and vessel-app files. |
+| **💾 Save** (+ Auto-save) | Top bar | Writes to the linked file; the first save asks where. Works when the page is opened directly in **Chrome or Edge**; other browsers download a copy. |
+| **📚 Library** | Top bar | Shared team library (below) |
+
+Configuration files use `schema: "piping-1"`. New fields are optional, so older files always load.
+
+## Team library
+
+Shared configurations live in the private repo `jammu-ai/SurfTempMapp-configs`. The app reaches it through the Cloudflare Worker `surftempmapp-configs` (source in [`worker/`](worker/)). Nobody needs a GitHub account.
+
+1. **📚 Library** → enter the **team password** and **your name** (once per browser).
+2. **Open** any configuration. The list is grouped by client › site and searchable. Vessel files open converted to the configurator.
+3. **Save** under Client / Site / Asset / Name.
+   - Saving with the same details updates the configuration; changed details create a new one.
+   - Every save is kept: **Versions** lists the history, and any older version can be opened and saved back as the latest.
+4. **Conflicts:** if someone else saved the same configuration after you opened it, your save is refused with who saved it and when. Choose **Save as a copy** or **Open their version**. Nothing is overwritten.
+
+## Tech stack
+
+- Single self-contained HTML file per app; no build step.
+- React 18 (via `React.createElement`, no JSX), Three.js r128 and Babel standalone, all from CDN. An internet connection is needed for these libraries.
+- Inline styles. Internal state in SI units, converted only for display (SI, MKS, CGS, Imperial, Workshop mm).
+
+## Repository
+
+| File | Purpose |
+|:--|:--|
+| `piping-configurator.html` | **The configurator** (v4.x) |
+| `Surface temperature mapping configurator.html` | Launcher used by the hub: loads the latest configurator from `master` |
+| `worker/` | Cloudflare Worker for the team library |
+| `vessel-multi-zone V3.html` | Legacy vessel app (v3.18.x, support only) |
+| `Vessel thermal mapping configurator.html` | Legacy launcher for the vessel app |
+| `CHANGELOG.md` · `TECHNICAL_SPEC.md` · `CLAUDE.md` | History, engineering spec, project rules |
+
+## Versioning
+
+- **v4.x:** the Surface Temperature Mapping Configurator. v4.0.0 was the major release that introduced it.
+- **v3.18.x:** the legacy vessel app. It gets patch-level support fixes only.
+
+---
+
+## Legacy: Vessel Thermal Mapping Dashboard (v3.18.x)
+
+The original app maps a single horizontal vessel: a 3D model with heads, saddles and nozzles, multi-zone grids set with a clock dial, a thermal simulator, a 2D surface rollout, heatmaps, grid tables, a spec tab and a drawing sheet.
+
+It is **no longer on the hub** and gets support fixes only. On opening, it shows a notice pointing to the configurator. Its exports import into the configurator unchanged. To use it, open `vessel-multi-zone V3.html` directly in a browser. Its history is in [CHANGELOG.md](CHANGELOG.md) (v3.x entries).

@@ -7,7 +7,16 @@ Follow these rules for all work on this project.
 
 ## Version Control — MANDATORY
 
-**Every code change to `vessel-multi-zone V3.html` MUST include a version bump and a CHANGELOG entry. No exceptions.**
+**Every code change to an app file MUST include a version bump in that file and a CHANGELOG entry. No exceptions.**
+
+### Two apps, two version series
+
+| Series | App | File | Rule |
+|:--|:--|:--|:--|
+| **v4.x** | Surface Temperature Mapping Configurator (the product) | `piping-configurator.html` | Normal SemVer (table below) |
+| **v3.x** | Vessel Thermal Mapping Dashboard (legacy, support only) | `vessel-multi-zone V3.html` | **Patch only** on the 3.18.x line (3.18.1, 3.18.2 …). Never a 4.x number |
+
+A change bumps **only** the file it touches; the two series are independent.
 
 ### Version numbering (`MAJOR.MINOR.PATCH`)
 
@@ -15,28 +24,26 @@ Follow these rules for all work on this project.
 |:------|:------------------|:---------|
 | PATCH (Z) | Bug fix, style tweak, label change, no new controls | iframe fix, color correction |
 | MINOR (Y) | New feature, new panel/tab, new mode, new component | unit system, logo, spec tab |
-| MAJOR (X) | Architecture rework, breaking state change, file rename | rewrite of build system |
+| MAJOR (X) | Architecture rework, breaking state change, file rename, new product | v4.0.0 configurator |
 
-### Two places to update — always both, never just one
+### Places to update — always all of them
 
-1. **`vessel-multi-zone V3.html`** — two locations:
-   - `<title>` tag: `<title>Vessel Thermal Mapping Dashboard vX.Y.Z</title>`
-   - Script constant: `const APP_VERSION="X.Y.Z";`
+1. **The app file you changed** — two locations:
+   - Configurator: `<title>Surface Temperature Mapping Configurator vX.Y.Z</title>` and `const PIPING_VERSION="X.Y.Z";`
+     (the hub's version badge and the launcher read these — keep the `vX.Y.Z` format)
+   - Vessel app: `<title>Vessel Thermal Mapping Dashboard v3.18.Z</title>` and `const APP_VERSION="3.18.Z";`
 
-2. **`CHANGELOG.md`** — prepend a new entry at the top (below the `---` separator after the header):
+2. **`CHANGELOG.md`** — prepend a new entry at the top (below the `---` separator after the header), naming the app:
    ```markdown
-   ## [vX.Y.Z] — YYYY-MM-DD
+   ## [vX.Y.Z] — YYYY-MM-DD — Configurator   (or: — Vessel app (legacy))
    ### Added / Changed / Fixed
    - Description of what changed and why
    ```
 
-### Piping app shares the same version line
-`piping-configurator.html` continues the vessel app's numbering (vessel v3.18.0 → piping v4.0.0, a major update). For a change to the piping file, bump the next version in **its** `<title>` (`Piping Thermal Mapping vX.Y.Z`) and `const PIPING_VERSION="X.Y.Z";`, and add a CHANGELOG entry saying it is the piping app. Always take the next number after the latest version used by either app.
-
 ### Commit message must reference the version
 Include the version in the git commit subject or body, e.g.:
 ```
-feat: add thermal export button (v3.5.0)
+feat: add thermal export button (v4.1.0)
 ```
 
 ---
@@ -84,8 +91,7 @@ feat: add thermal export button (v3.5.0)
 
 ## Checklist before every commit
 
-- [ ] `APP_VERSION` updated in `vessel-multi-zone V3.html`
-- [ ] `<title>` tag updated in `vessel-multi-zone V3.html`
+- [ ] Version bumped in the app file you changed — configurator: `<title>` + `PIPING_VERSION` (v4.x); vessel app: `<title>` + `APP_VERSION` (3.18.x patch only)
 - [ ] New entry added at top of `CHANGELOG.md`
 - [ ] Commit message references the new version
 - [ ] `git push` completed
