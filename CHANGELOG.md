@@ -10,6 +10,9 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ## [Unreleased] — piping prototype (branch `feature/piping-isometric`)
 
+### Changed
+- **Export / Import moved to the sidebar** (piping v0.15.1): they're now a row under Unit system at the top of the sidebar. The top bar keeps Save and 📚 Library, which leaves room for full tab labels (icon + name) at 1440 px.
+
 ### Added
 - **📚 Library — shared team configuration library** (piping v0.15.0). This is the same Library window as the vessel app v3.18.0 (one shared code block), reached through the Cloudflare Worker `surftempmapp-configs` in front of the private repo `jammu-ai/SurfTempMapp-configs`.
   - The piping app opens both piping and vessel configurations. A vessel file opens converted (as with ⬇ Import), and saving it creates a new piping configuration "… (piping)", so the legacy vessel file is never overwritten.
