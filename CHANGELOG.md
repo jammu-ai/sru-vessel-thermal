@@ -8,6 +8,11 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ---
 
+## [v4.0.3] — 2026-12-26 — vessel app (`vessel-multi-zone V3.html`)
+
+### Changed
+- **The notice card now links to the new address** https://xyma-tools.pages.dev/Su-Te-Ma/. The configurator's hub page moved there from `/sru/`; the old address redirects (301), so links already shared keep working.
+
 ## [v4.0.2] — 2026-12-26 — vessel app (`vessel-multi-zone V3.html`)
 
 ### Added
