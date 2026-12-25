@@ -8,6 +8,78 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ---
 
+## [piping v0.15.1] — 2026-12-26 — piping app (`piping-configurator.html`), merged to master
+
+### Changed
+- **Export / Import moved to the sidebar** (piping v0.15.1): they're now a row under Unit system at the top of the sidebar. The top bar keeps Save and 📚 Library, which leaves room for full tab labels (icon + name) at 1440 px.
+
+### Added
+- **📚 Library — shared team configuration library** (piping v0.15.0). This is the same Library window as the vessel app v3.18.0 (one shared code block), reached through the Cloudflare Worker `surftempmapp-configs` in front of the private repo `jammu-ai/SurfTempMapp-configs`.
+  - The piping app opens both piping and vessel configurations. A vessel file opens converted (as with ⬇ Import), and saving it creates a new piping configuration "… (piping)", so the legacy vessel file is never overwritten.
+  - The Library button sits with Save / Export / Import. The file buttons are slightly tighter, so the top bar still shows tab labels at 1440 px.
+
+### Fixed
+- **Old vessel files and single-row top bar** (piping v0.14.1) — vessel-app files from v3.6.0 and earlier (no dish-end settings) now get the vessel app's default Front / Rear heads (ellipsoidal, depth 0.4, 0.3 m tiles over 10→2 o'clock), as the vessel app itself does, instead of open flanged ends; the import notice names the vessel app version and says when default heads were added. The top bar stays on one row: the save status text is shorter, and when space runs out the tabs first drop their icons, then show icons only (with tooltips).
+
+### Added
+- **Pop-up settings, units, custom lengths** (piping v0.14.0) — Line (tag, line size, OD) and Title block now open from two sidebar buttons in pop-up windows that blur the rest of the screen; the title block pop-up shows a live preview. Unit system selector moved to the top of the sidebar, as in the vessel app. ⬆ Export / ⬇ Import moved to the top bar, grouped with Save on the right; the top bar wraps onto a second row instead of hiding Save off-screen, the logo and version badge moved to the sidebar header (back in the top bar when the sidebar is hidden), and the Zone Heatmaps tab is now Heatmaps. Custom run lengths: the run length box is clearly editable (any value, 0.01 step), Draw snap has a Custom… step, and while drawing you can type an exact length and press Enter (or click) to place the run in the direction under the mouse. File format unchanged.
+- **Dish ends and vessel import** (piping v0.13.0) — new Dish end component (ellipsoidal with editable depth ratio, torispherical, hemispherical, flat) that closes an open run end, with an optional square-tile head grid (pitch, clock arc or full 360°) using the vessel app's head geometry, tile layout, thermal generator and curved-area calculation unchanged. Domes and head tiles in 3D (hover shows head cells), dome symbol on the isometric, head heatmaps, a Dish ends table in Grid Data, head rows on the 3D zone details sheet, and dish ends in the dashboard (KPIs, zone cards, trend, top 10, locator pins, history) and in the mockup generator. Custom OD limit raised to 10 m for vessel shells.
+- **Import of vessel-app files** — configurations exported by the vessel app (schemaVersion "1") load directly: the vessel becomes one East run with front and rear dish ends, its zones, head grids, thermal data (zone rows re-ordered so every reading keeps its clock position) and spec fields; Save then stores it as a piping file. Existing piping files load unchanged (verified against v0.12.1).
+- **Pin filter in the 3D locator** (piping v0.12.1) — Alarm / Alarm + Warning switch shows only alarm pins (and their temperature tags) or both; the header keeps the full counts.
+- **Mockup data generator** (piping v0.12.0) — 🎲 pop-up (sidebar Thermal section and Dashboard header) that creates random cold or hot spots (per the use case), optionally spread over all zones, with normal temperature, day-to-day variation, spot count, depth range, size and a drift-start window; it can also set the Warning / Alarm limits and fit the colour scale. Each spot develops gradually from its start date to today (strongest at its centre, weaker on neighbouring points); the 3D map, pins and every point's 6-month history are computed from the same spots, so a cold spot shows as a gradual decline in its history. Spots are saved with the configuration.
+
+### Fixed
+- Dashboard crashed when the data was replaced while it was open (one render used the old, empty readings).
+
+- **Pin temperatures and 6-month point history** (piping v0.11.0) — every alarm / warning pin in the 3D locator carries a temperature tag (fixed size, status-coloured outline, placed without overlap). Clicking a pin (or a top-10 row) opens a point-history panel: six months of simulated daily readings and a 7-day average, the warning / alarm limits, the drift onset, the dates the average crossed each limit, the 8-week trend (°C per week) and, while still short of alarm, a projected alarm date. Flagged points follow the expected signature of a developing cold (or hot) spot — steady at the line's normal level, then a gradual drift to today's reading; healthy points stay flat. Histories are seeded per point, so a point always shows the same history.
+- **3D locator on the dashboard** (piping v0.10.0) — pipe model with a pin on every flagged point (alarm pins red and pulsing, warning pins amber). Highlight mode greys the piping so the pins stand out; Thermal mode shows the live colour map. Clicking a row in the top-10 table flies the camera to that point and labels it (temperature, zone, run, position, clock); ⤢ Reset view returns to the whole line. Follows the simulated live feed.
+- **Monitoring dashboard (mockup)** (piping v0.9.0) — new Dashboard tab: overall status banner (Normal / Warning / Alarm with icon + label), KPI tiles (max / min with location, average, flagged points, coverage), per-zone min–avg–max bars on the colour scale with Warning / Alarm limit markers, status and sparkline, a trend chart of each zone's worst reading with dashed limit lines and hover readout, top 10 hottest / coldest points with zone, run, position and clock, and an event log of zone status changes. Warning / Alarm limits are editable (defaults from the colour scale, saved with the configuration). ▶ Live (simulated) makes readings drift every 2 s around the generated scan.
+- **Zone length in the zone details** (piping v0.8.3) — LENGTH column on the 3D isometric sheet: total run length covered by each zone (sum of its runs), with a grand total.
+
+### Fixed
+- **Neater 3D run numbers** (piping v0.8.2) — run tags are now a screen-space overlay: constant small size at any zoom, short leader to the middle of the run, and placed in the first free spot clear of other tags, the toolbar and the sheet (instead of 3D sprites that grew with zoom and overlapped). The help line is hidden while the sheet is shown (it ran under the title block). Wheel zoom now zooms toward the cursor.
+
+### Added
+- **Run numbers in the 3D view** (piping v0.8.1) — S# Runs toggle labels every run (S1, S2 …) beside its middle, matching the RUNS column of the zone details and the route table; labels stay on top of the pipes and are included in the ⬇ PNG export.
+- **Fixed thermal colour scale** (piping v0.8.0) — Thermal → Colour scale: Auto (follows the current min / max, as before) or Fixed (your own min / max in the display unit). The fixed scale applies to every view — drawing, 3D, heatmaps, legend, hover colours and PNG exports — so drawings stay comparable between scans; values outside the scale show the end colours and a note shows the data range. Switching to Fixed starts from the current data range rounded outward. Hot / cold cell flagging uses the scale in use. Saved with the configuration.
+- **Use case: hot spot or cold spot detection** (piping v0.7.0) — Thermal → Use case selects 🔥 Hot spot or ❄ Cold spot. It drives the simulation (spots above or below the base temperature; sliders relabelled) and which cells are flagged (top / bottom 20 % of the temperature range): Grid Data column Hot / Cold cells, a flagged-cells column on the 3D zone details sheet, outlined cells and counts on the heatmaps, and a ⚠ marker in the 3D hover. Shown as an automatic USE CASE row in the title block and saved with the configuration.
+- **Drawing sheet on the 3D isometric view** (piping v0.6.0) — in Isometric mode the 3D view shows a Zone details table (colour, runs, arc, grid size, number of grid points, area covered, totals) above the title block; the view is fitted into the space left beside / above the sheet. ▭ Sheet hides / shows it; ⬇ PNG saves the view with the sheet.
+- **Thermal map continues over the elbows** (piping v0.5.3) — in 3D, the part of a run that lies inside an elbow (tangent point to corner) is drawn on the bend: each run's zone covers its half of the bend, cells are subdivided along the curve and the clock frame turns with the pipe. Cell counts and data are unchanged (run lengths stay centre-to-centre); hover works on bend cells.
+
+### Fixed
+- **3D elbows and reducer joints** (piping v0.5.2) — bends are now real 90° long-radius elbows (bend radius 1.5 × OD, reduced to fit short runs) tangent to both runs, instead of a ball at the corner; tees no longer get a ball where a straight-through run exists. Straight pipe is cut back at elbows and reducers so the pipe ends meet the elbow / reducer cone exactly (automatic and manual reducers), and the 3D zone grid is drawn only over the straight pipe.
+
+- **3D thermal map follows the pipe surface** (piping v0.5.1) — each grid cell was one flat panel, so on large pipes with few cells around (e.g. 8 cells on 30") the panels cut chords through the pipe and only their edges showed. Cells are now split into ≤5° facets with arc-shaped borders; hover still reports the right cell.
+
+### Added
+- **Zones across multiple runs** (piping v0.5.0) — pick any number of runs per zone with the run chips in the zone editor. One run keeps start / length; several runs are each covered fully. Each run is its own grid section (sizes may differ) sharing the clock arc and pitches; drawing, 3D, heatmaps (one per section), grid table (section rows under the zone) and thermal generation all follow. Older files with single-run zones load unchanged.
+- **Full 360° zones** — Arc / Full 360° switch in the zone editor; the clock dial now draws the full ring, and in 360° mode a click on the dial moves the grid seam (previously the dial topped out at 330°).
+
+### Fixed
+- Thermal data is stamped with the grid layout it was generated for; changing a zone's arc, start, length, pitch or size now clears its stale values even when the cell counts happen to match.
+
+- **Automatic reducers / reducing fittings** (piping v0.4.1) — where two runs of different size meet in a straight line, a concentric reducer is drawn automatically at the joint with the wide end toward the larger run (iso symbol with sizes, 3D cone). Size changes at an elbow or tee are annotated as reducing elbow / tee. All are listed under Grid Data → Automatic fittings. The manual Reducer component stays for size changes part-way along a run.
+
+### Fixed
+- 3D view zoom: a large wheel/trackpad step could collapse the view to nothing (blank canvas); zoom is now exponential and capped per step.
+- Save: if the browser hands back a file but refuses to write it, a copy is downloaded instead of only showing "Save failed"; a manual 💾 Save on a broken link asks for a new location.
+
+- **Per-run pipe sizes** (piping v0.4.0) — each run has a Size (inherit ↳ or any NPS ½"–100"); downstream runs inherit it. Line weight on the drawing follows the size, run labels show it (e.g. `S5 · 2000 mm · 6"→4"`), 3D pipe diameters, zone grids and the route table follow.
+- **Custom title block** — editable heading, logo on/off, any number of fields (add / remove / reorder) plus optional automatic rows (line, sizes, total length, runs, zones, components). Drawn as SVG; Fit keeps the route clear of it.
+- **Save** — 💾 Save in the top bar with auto-save toggle and status, same behaviour as the vessel app (first save asks where; Export/Import link the file; download fallback in other browsers). Configuration now includes run sizes and the title block.
+- **⬇ PNG / ⬇ SVG** on the Isometric tab save the drawing sheet as shown, including title block and north arrow.
+- **3D isometric view** (piping v0.3.0) — 3D View now has a Perspective / Isometric switch. Isometric uses an orthographic camera at the true isometric angle, oriented like the 2D drawing (North up-right, East down-right, Up vertical); rotation is locked there (drag pans, wheel zooms), hover tooltips still work.
+- **Components on the piping isometric** (piping v0.2.0) — valves (gate, globe, ball, check, butterfly, control), reducers (concentric / eccentric), flange pairs, shell & tube heat exchangers, pumps and instruments (TI, TT, PI, PT, FI).
+  - Place by clicking on a run in the Isometric tab (✛ Place on drawing) or drop at the middle of the selected run; edit tag, run, position and size in the sidebar.
+  - Standard iso symbols with tags on the drawing; 3D models in the 3D view; Components table in Grid Data; saved in JSON export/import.
+  - Reducers change the line size from their position onward (rest of the run and all downstream runs): pipe diameter in 3D, Size column in the route table and zone grids all follow; a zone spanning a reducer shows a warning.
+- **Pipe sizes up to NPS 100"** (piping v0.1.1) — size list extended with 22" and 26"–100" (OD = NPS × 25.4 mm); custom OD limit raised to 3 m.
+- **`piping-configurator.html` v0.1.0 (prototype, separate file — main app untouched)** — piping asset type with:
+  - Isometric drawing creator: draw runs by mouse (snaps to the iso axes and a snap step) or with a direction pad + length; branching from any node creates a tee; elbows/tees detected automatically; North-up-right plant iso with north arrow, run dimensions, elevations and title block.
+  - Measurement zones on straight runs (start, length, clock arc, pitch along/around), simulated thermal generation (same generator as the vessel app), 3D pipe view with grid patches and hover tooltips, per-zone heatmaps, route and grid data tables, JSON export/import.
+  - Vessel / Piping asset switch in the top bar (Vessel opens the existing vessel app).
+  - Clock convention: looking downstream, 12 o'clock = top on horizontal runs, North on vertical runs.
+
 ## [v3.18.0] — 2026-12-26
 
 ### Added
