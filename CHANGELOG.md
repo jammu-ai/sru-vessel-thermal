@@ -8,6 +8,15 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ---
 
+## [v4.0.2] — 2026-12-26 — vessel app (`vessel-multi-zone V3.html`)
+
+### Added
+- **Notice card pointing to the new configurator.** On opening, the vessel app shows a card: "New version available — Surface Temperature Mapping Configurator", with a link to https://xyma-tools.pages.dev/sru/.
+  - Options: **Open the new configurator ↗** (new tab) or **Continue with the vessel app** (✕ or Esc also closes it).
+  - A "Don't show this again in this browser" option is remembered in localStorage.
+  - Otherwise the vessel app is unchanged, and its export format is the same.
+- Version numbering follows the shared line: the next number after the configurator's v4.0.1.
+
 ## [v4.0.1] — 2026-12-26 — Surface Temperature Mapping Configurator
 
 ### Changed
