@@ -30,6 +30,9 @@ Follow these rules for all work on this project.
    - Description of what changed and why
    ```
 
+### Piping app shares the same version line
+`piping-configurator.html` continues the vessel app's numbering (vessel v3.18.0 → piping v4.0.0, a major update). For a change to the piping file, bump the next version in **its** `<title>` (`Piping Thermal Mapping vX.Y.Z`) and `const PIPING_VERSION="X.Y.Z";`, and add a CHANGELOG entry saying it is the piping app. Always take the next number after the latest version used by either app.
+
 ### Commit message must reference the version
 Include the version in the git commit subject or body, e.g.:
 ```
@@ -43,6 +46,7 @@ feat: add thermal export button (v3.5.0)
 | File | Purpose |
 |:-----|:--------|
 | `vessel-multi-zone V3.html` | Main single-file app — React 18 + Three.js r128 + Babel |
+| `piping-configurator.html` | Piping app (isometric drawing, dish ends, vessel import) — same stack and version line |
 | `Vessel thermal mapping configurator.html` | Launcher wrapper — fetches latest app from GitHub, shows version badge |
 | `CHANGELOG.md` | Full version history — update with every change |
 | `CLAUDE.md` | This file — project instructions for Claude Code |

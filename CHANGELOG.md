@@ -8,7 +8,11 @@ Format: `[vX.Y.Z] — YYYY-MM-DD`
 
 ---
 
-## [piping v0.15.1] — 2026-12-26 — piping app (`piping-configurator.html`), merged to master
+## [v4.0.0] — 2026-12-26 — piping app (`piping-configurator.html`)
+
+The piping app joins the vessel app's version line: it is the major update after vessel v3.18.0 (a new asset type: piping, with dish ends, so vessels can be modelled too). The entries below were developed on the branch under prototype numbers (piping v0.1 – v0.15.1); from now on the piping app uses `vX.Y.Z` like the vessel app.
+
+- **Released:** the piping configurator, now on master. The version badge drops the "prototype" tag.
 
 ### Changed
 - **Export / Import moved to the sidebar** (piping v0.15.1): they're now a row under Unit system at the top of the sidebar. The top bar keeps Save and 📚 Library, which leaves room for full tab labels (icon + name) at 1440 px.
